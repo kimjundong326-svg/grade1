@@ -97,7 +97,27 @@ main{max-width:1240px;margin:0 auto;padding:28px clamp(16px,3vw,32px) 8px}
 </main>
 
 <style>
-.parent{background:var(--pink-soft);margin-top:40px;padding:24px clamp(16px,3vw,32px) 48px}
+.sci{background:var(--pink-soft);margin-top:36px;padding:36px clamp(16px,3vw,32px) 40px}
+.sci .in{max-width:1240px;margin:0 auto}
+.sci h2{text-align:center;font-size:clamp(30px,4vw,40px);line-height:1.2}.sci h2 em{font-style:normal;color:var(--pink-ink)}
+.sci .lead2{text-align:center;margin:6px 0 22px;font-size:17px}
+#xt{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+@media(max-width:600px){#xt{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.xt .art{height:90px}}
+.xt{padding:0;border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-card);background:var(--surface);display:flex;flex-direction:column;text-align:center}
+.xt .th{background:var(--brown);color:#fff;font-size:19px;font-weight:900;line-height:46px;letter-spacing:-.02em}
+.xt .art{background:#55d8fd;height:106px;display:grid;place-items:center;font-size:56px}.xt .art.y{background:var(--yellow)}
+.xt .ft{padding:8px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;line-height:19px;color:var(--ink-muted)}
+</style>
+<section class="sci">
+  <div class="in">
+    <h2><em>과학</em>과 친해져요</h2>
+    <p class="lead2">슬기로운 생활 속 관찰과 3학년 과학 맛보기 놀이예요. 학기와 상관없이 해 봐요.</p>
+    <div id="xt"></div>
+  </div>
+</section>
+
+<style>
+.parent{background:var(--surface-gray);padding:24px clamp(16px,3vw,32px) 48px}
 .parent details{max-width:1240px;margin:0 auto}
 .parent summary{cursor:pointer;font-size:20px;font-weight:900;min-height:48px;display:flex;align-items:center}
 .parent table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px;background:var(--surface);border-radius:var(--r-md);overflow:hidden}
@@ -195,7 +215,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const others=(pool,ans,n)=>shuf(pool.filter(x=>x!==ans)).slice(0,n);
 const near=(ans,n=3,min=0,max=100)=>{const c=[];for(let d=-4;d<=4;d++){const v=ans+d;if(d&&v>=min&&v<=max)c.push(String(v))}return shuf(c).slice(0,n)};
 const Q=(p,v,ans,wr,x={})=>{const o=shuf([String(ans),...wr.map(String)]);return{p,v,o,a:o.indexOf(String(ans)),...x}};
-const SUB={k:'국어',m:'수학',t:'통합'};
+const SUB={k:'국어',m:'수학',t:'통합',x:'과학 놀이'};
 
 /* 한글 */
 const CHO={ㄱ:0,ㄴ:2,ㄷ:3,ㄹ:5,ㅁ:6,ㅂ:7,ㅅ:9,ㅇ:11,ㅈ:12,ㅊ:14,ㅋ:15,ㅌ:16,ㅍ:17,ㅎ:18};
@@ -251,6 +271,22 @@ const DAY=[[['⏰','일어나요',7,0],['🏫','학교에 가요',8,30],['🧸',
 [['🔔','수업이 끝나요'],['🧹','자리를 정리해요'],['👋','선생님께 인사해요'],['🏠','집으로 가요']],
 [['⏰','일어나요'],['🪥','이를 닦아요'],['🎒','가방을 메요'],['🏫','학교에 가요']]];
 
+/* 과학 놀이 */
+const jo=(w,a,b)=>(w.charCodeAt(w.length-1)-0xAC00)%28?a:b;
+const GROW=[[['🥚','알'],['🐣','알을 깨고 나와요'],['🐥','병아리'],['🐔','닭']],
+[['🌰','씨앗'],['🌱','싹이 터요'],['🌿','잎이 자라요'],['🌸','꽃이 피어요']],
+[['🥚','알'],['🐛','애벌레'],['🫛','번데기'],['🦋','나비']],
+[['🌱','싹'],['🌳','나무'],['🌼','꽃'],['🍎','열매']],
+[['👶','아기'],['🧒','어린이'],['🧑','어른'],['👵','할머니']]];
+const SENSE=[['🐦','새가 노래하는 소리','👂 귀'],['🍋','레몬의 새콤한 맛','👅 혀'],['🌈','무지개의 여러 색깔','👀 눈'],['🍞','빵 굽는 고소한 냄새','👃 코'],['🧸','털 인형의 보들보들한 느낌','✋ 손'],['🍃','낙엽 밟는 바스락 소리','👂 귀'],['🧊','얼음의 차가운 느낌','✋ 손'],['🍬','사탕의 달콤한 맛','👅 혀'],['⭐','밤하늘의 반짝이는 별','👀 눈'],['🌷','꽃의 향기로운 냄새','👃 코']];
+const SENSES=['👀 눈','👂 귀','👃 코','👅 혀','✋ 손'];
+const WEA={hot:['☀️','햇볕이 쨍쨍, 아주 더워요',['👕 반팔 옷','🩳 반바지','🩴 슬리퍼']],rain:['🌧️','비가 주룩주룩 와요',['☂️ 우산','👢 장화']],snow:['❄️','눈이 펑펑, 아주 추워요',['🧤 장갑','🧣 목도리','🧥 두꺼운 외투']]};
+const WWR={hot:['🧤 장갑','🧣 목도리','🧥 두꺼운 외투'],rain:['🧤 장갑','🧣 목도리','🕶️ 선글라스'],snow:['👕 반팔 옷','🩳 반바지','🩴 슬리퍼']};
+const HOME=[['🐟','물고기','물속'],['🐬','돌고래','물속'],['🐙','문어','물속'],['🐦','참새','하늘'],['🦅','독수리','하늘'],['🐰','토끼','땅 위'],['🐘','코끼리','땅 위'],['🐶','강아지','땅 위']];
+const FOOD=[['🐰','토끼','🥕 당근'],['🐒','원숭이','🍌 바나나'],['🐼','판다','🎋 대나무'],['🐿️','다람쥐','🌰 도토리'],['🐱','고양이','🐟 생선'],['🐝','꿀벌','🌼 꽃꿀']];
+const MAG=[['📎','클립',1],['🔩','쇠못',1],['🥄','쇠숟가락',1],['🧷','옷핀',1],['🧦','양말',0],['✏️','나무 연필',0],['🧸','곰 인형',0],['🥤','플라스틱 컵',0],['📄','종이',0]];
+const FLOAT=[['🪵','나무토막',1,'나무는 가벼워서 물에 떠요.'],['🦆','고무 오리',1,'속이 비어 있어서 물에 떠요.'],['🍂','나뭇잎',1,'얇고 가벼워서 물에 떠요.'],['🍎','사과',1,'사과 속에는 공기가 있어서 떠요.'],['🪨','돌멩이',0,'돌은 크기에 비해 무거워서 가라앉아요.'],['🔩','쇠못',0,'쇠는 크기에 비해 무거워서 가라앉아요.'],['🥄','쇠숟가락',0,'쇠는 크기에 비해 무거워서 가라앉아요.'],['🧱','벽돌',0,'벽돌은 크기에 비해 무거워서 가라앉아요.']];
+
 const U=[
 {id:'k1',s:'k',m:1,ic:'ㄱ',t:'자음 친구',d:'ㄱ부터 ㅎ까지 첫소리',g(){const[c,w,e]=pick(CW);return Math.random()<.5?Q(`${w}는 어떤 글자로 시작할까요?`,`<span>${e}</span>`,c,others(CS,c,3),{say:`${w}는 어떤 글자로 시작할까요?`}):Q(`${c}(으)로 시작하는 것은?`,`<span class="big">${c}</span>`,`${e} ${w}`,others(CW.filter(x=>x[0]!==c),null,3).map(x=>`${x[2]} ${x[1]}`),{say:'이 글자로 시작하는 것은?',sm:1})}},
 {id:'k2',s:'k',m:1,ic:'ㅏ',t:'모음 친구',d:'ㅏ ㅑ ㅓ ㅕ ㅗ …',g(){const c=pick(CS),v=pick(VS),s=syl(c,v);return Q('어떤 모음이 들어 있나요?',`<span class="big">${s}</span>`,v,others(VS,v,3),{say:`${s}. 어떤 모음이 들어 있나요?`})}},
@@ -282,7 +318,13 @@ const U=[
 {id:'t3',s:'t',m:1,ic:'👩‍🚒',t:'우리 곁의 사람들',d:'하는 일과 직업',g(){const[q,a]=pick(JOB);return Q(`${q}은(는)?`,'',a,others(JOB.map(x=>x[1]),a,3),{say:`${q}은 누구일까요?`,sm:1})}},
 {id:'t4',s:'t',m:2,ic:'🍁',t:'봄 여름 가을 겨울',d:'계절에 어울리는 것',g(){const[e,a]=pick(SEA);return Q('어느 계절이 떠오르나요?',`<span>${e}</span>`,a,others(['봄','여름','가을','겨울'],a,3),{say:'이 그림을 보면 어느 계절이 떠오르나요?'})}},
 {id:'t5',s:'t',m:2,ic:'🌺',t:'우리나라',d:'국기·꽃·명절',g(){const[q,a,w]=pick(KOR);return Q(q,'',a,w,{say:q,sm:1})}},
-{id:'t6',s:'t',m:2,ic:'🚦',t:'안전 지킴이',d:'맞으면 O, 틀리면 X',ox:SAFE}
+{id:'t6',s:'t',m:2,ic:'🚦',t:'안전 지킴이',d:'맞으면 O, 틀리면 X',ox:SAFE},
+{id:'x1',s:'x',m:0,ic:'🐣',t:'자라는 순서',d:'동물과 식물이 자라는 차례',g(){const it=pick(GROW);let sh;do{sh=shuf([0,1,2,3])}while(sh.join()==='0,1,2,3');return{kind:'order',items:it,sh,p:'먼저인 것부터 차례대로 눌러요',say:'어떤 순서로 자랄까요? 먼저인 것부터 차례대로 눌러 보세요.'}}},
+{id:'x2',s:'x',m:0,ic:'👃',t:'오감 탐험',d:'눈·귀·코·혀·손으로 느껴요',g(){const[e,t,a]=pick(SENSE);return Q(`${t}, 어디로 느낄까요?`,`<span>${e}</span>`,a,others(SENSES,a,3),{say:`${t}${jo(t,'은','는')} 어디로 느낄까요?`,sm:1})}},
+{id:'x3',s:'x',m:0,ic:'☂️',t:'날씨와 옷',d:'날씨에 알맞은 옷과 물건',g(){const k=pick(Object.keys(WEA)),[e,t,good]=WEA[k];const bad=WWR[k];return Q(`${t}. 무엇이 필요할까요?`,`<span>${e}</span>`,pick(good),others(bad,null,3),{say:`${t}. 무엇이 필요할까요?`,sm:1})}},
+{id:'x4',s:'x',m:0,ic:'🐼',t:'동물 친구',d:'사는 곳과 좋아하는 먹이',g(){if(Math.random()<.5){const[e,n,a]=pick(HOME);return Q(`${n}${jo(n,'은','는')} 주로 어디에서 지낼까요?`,`<span>${e}</span>`,a,['물속','하늘','땅 위'].filter(x=>x!==a),{say:`${n}${jo(n,'은','는')} 주로 어디에서 지낼까요?`,sm:1})}const[e,n,a]=pick(FOOD);return Q(`${n}${jo(n,'이','가')} 좋아하는 먹이는?`,`<span>${e}</span>`,a,others(FOOD.map(x=>x[2]),a,3),{say:`${n}${jo(n,'이','가')} 좋아하는 먹이는 무엇일까요?`,sm:1})}},
+{id:'x5',s:'x',m:0,ic:'🧲',t:'자석 놀이',d:'자석에 붙을까, 안 붙을까?',art:'y',g(){const[e,n,y]=pick(MAG);return{p:'자석에 붙으면 O, 안 붙으면 X',v:`<span>🧲</span><span style="font-size:40px">➡️</span><span>${e}</span><span class="sent" style="width:100%;font-size:30px">${n}</span>`,o:['O','X'],a:y?0:1,ox:1,say:`${n}${jo(n,'은','는')} 자석에 붙을까요?`,tip:y?'쇠로 만든 물건은 자석에 붙어요.':'쇠가 아닌 물건은 자석에 붙지 않아요.'}}},
+{id:'x6',s:'x',m:0,ic:'🛁',t:'뜰까, 가라앉을까?',d:'물에 넣으면 어떻게 될까?',g(){const[e,n,y,tip]=pick(FLOAT);return Q(`${n}${jo(n,'을','를')} 물에 넣으면?`,`<span>${e}</span><span style="font-size:52px">💧</span>`,y?'⬆️ 떠요':'⬇️ 가라앉아요',[y?'⬇️ 가라앉아요':'⬆️ 떠요'],{say:`${n}${jo(n,'을','를')} 물에 넣으면 뜰까요, 가라앉을까요?`,tip})}}
 ];
 U.forEach(u=>{if(u.ox){const L=u.ox;u.g=()=>{const[s,y]=pick(L);return{p:'맞으면 O, 틀리면 X',v:`<span class="sent" style="font-size:clamp(26px,3.6vw,38px)">${s}</span>`,o:['O','X'],a:y?0:1,say:s,ox:1}}}});
 
@@ -309,7 +351,8 @@ function home(){
   $('#total').textContent=Object.values(S.best).reduce((a,b)=>a+b,0);
   $('#cols').innerHTML=['k','m','t'].map(s=>{const us=U.filter(u=>u.s===s&&u.m===S.sem);const got=us.reduce((a,u)=>a+(S.best[u.id]||0),0);
     return `<section class="col" data-s="${s}"><div class="hd"><h2>${SUB[s]}</h2><p>${DESC[s]} · <span class="num">★ ${got}/${us.length*3}</span></p></div><div class="list">${us.map(u=>`<button class="unit" data-id="${u.id}"><span class="ic">${u.ic}</span><span><b>${u.t}</b><span class="d">${u.d}</span></span>${starHTML(S.best[u.id]||0)}</button>`).join('')}</div></section>`}).join('');
-  $('#ptab tbody').innerHTML=U.map(u=>`<tr><td>${SUB[u.s]}</td><td>${u.m}학기</td><td>${u.t}</td><td>${'★'.repeat(S.best[u.id]||0)||'-'}</td><td class="num">${S.plays[u.id]||0}</td></tr>`).join('');
+  $('#xt').innerHTML=U.filter(u=>u.s==='x').map(u=>`<button class="xt" data-id="${u.id}"><span class="th">${u.t}</span><span class="art ${u.art||''}">${u.ic}</span><span class="ft">${u.d}${starHTML(S.best[u.id]||0)}</span></button>`).join('');
+  $('#ptab tbody').innerHTML=U.map(u=>`<tr><td>${SUB[u.s]}</td><td>${u.m?u.m+'학기':'공통'}</td><td>${u.t}</td><td>${'★'.repeat(S.best[u.id]||0)||'-'}</td><td class="num">${S.plays[u.id]||0}</td></tr>`).join('');
 }
 
 /* 플레이 */
@@ -356,9 +399,9 @@ function bagCheck(){if(lock)return;lock=true;const q=qs[qi],miss=q.need.filter(n
   const t=['아쉬워요.',miss.length?`빠진 것: ${miss.join(', ')}.`:'',extra.length?`필요 없는 것: ${extra.join(', ')}.`:''].filter(Boolean).join(' ');
   result(!miss.length&&!extra.length,t,miss.length||extra.length?2800:1100)}
 function choose(i){if(lock)return;lock=true;const q=qs[qi],bs=document.querySelectorAll('.opt');
-  if(i===q.a){score++;bs[i].classList.add('right');fb(1,pick(GOOD));speak('정답!')}
-  else{bs[i].classList.add('wrong');bs[q.a].classList.add('right');fb(0,'아쉬워요, 정답은 초록색이에요.')}
-  setTimeout(()=>{qi++;qi<N?ask():finish()},i===q.a?900:1800)}
+  if(i===q.a){score++;bs[i].classList.add('right');fb(1,q.tip?`${pick(GOOD)} ${q.tip}`:pick(GOOD));speak(q.tip?'정답! '+q.tip:'정답!')}
+  else{bs[i].classList.add('wrong');bs[q.a].classList.add('right');fb(0,q.tip?`아쉬워요. ${q.tip}`:'아쉬워요, 정답은 초록색이에요.');if(q.tip)speak(q.tip)}
+  setTimeout(()=>{qi++;qi<N?ask():finish()},q.tip?(i===q.a?2200:3000):(i===q.a?900:1800))}
 function finish(){qi=N;prog();const st=score>=5?3:score>=4?2:score>=2?1:0;const id=cur.id;
   S.plays[id]=(S.plays[id]||0)+1;if(st>(S.best[id]||0))S.best[id]=st;save();
   const msg=st===3?'<em>완벽</em>해요!':st===2?'아주 <em>잘</em>했어요!':st===1?'좋아요, 한 번 더 해 볼까요?':'다시 도전해 봐요!';
@@ -382,7 +425,7 @@ function guide(){const r=cv.getBoundingClientRect(),w=qs[qi];cx.clearRect(0,0,r.
 
 /* 이벤트 */
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
-  if(t.classList.contains('unit'))return start(t.dataset.id);
+  if(t.classList.contains('unit')||t.classList.contains('xt'))return start(t.dataset.id);
   if(t.classList.contains('opt'))return choose(+t.dataset.i);
   if(t.classList.contains('oc'))return ordTap(+t.dataset.k);
   if(t.classList.contains('inb')){if(!lock){inBag.delete(t.dataset.n);bagUI()}return}
