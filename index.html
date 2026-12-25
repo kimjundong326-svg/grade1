@@ -677,11 +677,11 @@ button.chip{text-align:start}.infm{position:fixed;z-index:12;--u:1}.bigst{width:
 #lmc{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 40px;margin:0 0 14px;min-height:44px}#lmc[hidden]{display:none}.lmg{display:flex;align-items:center;gap:10px;font-size:18px}.lmg b{font-weight:900}.lmg em{font-style:normal;font-weight:700;color:var(--ink-muted);font-size:16px}
 .lmd{display:flex;gap:4px}.lmd svg{width:28px;height:28px;fill:var(--surface-gray);stroke:#b9b2b2;stroke-width:2}.lmd svg path{display:none}.lmd svg.on{fill:var(--correct);stroke:var(--correct)}.lmd svg.on path{display:block;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .lmb{display:block;width:120px;height:16px;border-radius:99px;background:var(--surface-gray);border:2px solid #b9b2b2;overflow:hidden}.lmb i{display:block;height:100%;background:var(--yellow)}
-.udone .unit>*{opacity:.5}.mdone .xt>*,.mdone .lb:not(.rl)>*{opacity:.5}
+.udone .unit>*,.udone .xt>*,.udone .cdc>*,.udone .lb[data-id=x11]>*,.udone.mdone .lb>*{opacity:.5}.lvc.off>*{opacity:.5}.lvc.off .sm2{display:none}
 .lmp{height:130px}.lmp svg{height:100%;width:auto}
 #lmt{position:fixed;left:50%;top:76px;z-index:14;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:8px 22px 8px 12px;border-radius:99px;background:#fff;border:3px solid var(--yellow);box-shadow:0 8px 24px rgba(56,42,42,.25);pointer-events:none;opacity:0;transform:translate(-50%,-24px);transition:opacity .25s ease-out,transform .25s ease-out;visibility:hidden}#lmt.on{opacity:1;transform:translate(-50%,0);visibility:visible}#lmt span{height:54px;flex:none}#lmt svg{height:100%;width:auto}#lmt b{font-size:20px;font-weight:900;line-height:1.3;text-wrap:balance}
 #lmset{padding:14px 16px;border-radius:var(--r-md);background:var(--surface)}.lmnow{font-weight:700}#lmset .lmsg{flex-wrap:wrap}.lmv{min-height:48px;padding:0 16px;border-radius:999px;background:var(--surface);border:2px solid var(--line);font-weight:700}.lmv[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}.lmv:active{transform:scale(.96)}.lmend{margin:0;font-size:20px;font-weight:900;color:var(--blue-ink,var(--blue))}#lmset label{font-size:22px;font-weight:900}#lmans{width:96px}
-#lmset>b{flex:0 0 84px}#lmset>span{flex:1 1 calc(100% - 100px)}.lmwk{gap:4px!important}.lmwk>span{flex-direction:column;align-items:center;gap:0!important;flex:1;max-width:72px;padding:6px 0;border-radius:12px;background:var(--surface-gray)}.lmwk i,.lmwk em{font-style:normal;font-size:14px;line-height:20px}.lmwk i{font-weight:900}
+#lmset>b{flex:0 0 84px}#lmset>span{flex:1 1 calc(100% - 100px)}.lmtw{overflow-x:auto}#lmset .lmtb{border-collapse:collapse;font-size:15px;line-height:1.3;width:100%;max-width:560px;min-width:0;background:none;border-radius:0}#lmset .lmtb th,#lmset .lmtb td{padding:7px 4px;font-weight:700;text-align:center;background:none;color:inherit;border:0;border-top:1px solid var(--line)}#lmset .lmtb thead>tr>*{border-top:0;font-weight:900}#lmset .lmtb tbody th{text-align:start;white-space:nowrap;font-weight:900}#lmset .lmtb .tt>*{background:var(--surface-gray)}#lmset .lmtb .sm{font-weight:900}#lmset .lmtb .z{color:#b9b2b2}
 @media(max-width:600px){#lmset>b{flex-basis:100%}#lmset>span{flex-basis:100%}.lmg{font-size:17px}#lmt b{font-size:17px}}
 </style>
 <div id="lmt" role="status"></div>
@@ -1174,7 +1174,7 @@ let N=5;
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
 let LV=1,sayTxt='';
 const PLAYQ={solar:1,dict:1,draw:1};
-function start(id,lv){{const u=U.find(u=>u.id===id);if(!isReal(u)&&lmGate(isPl(u)?'m':'u'))return}clearTimeout(laterT);cur=U.find(u=>u.id===id);qi=0;score=0;LV=lv||1;N=(Array.isArray(cur.n)?cur.n[LV-1]:cur.n)||5;
+function start(id,lv){if(lmStart(U.find(u=>u.id===id),lv))return;clearTimeout(laterT);cur=U.find(u=>u.id===id);qi=0;score=0;LV=lv||1;N=(Array.isArray(cur.n)?cur.n[LV-1]:cur.n)||5;
   $('#ptitle').innerHTML=`<small>${cur.lab?'실험실':SUB[cur.s]}</small>${cur.t}`+(cur.L&&lv?`<span class="lvtag l${LV}">${LVN[LV]}</span>`:'');try{if(location.hash!=='#play')history.pushState(null,'','#play')}catch(e){}$('#play').classList.add('show');document.body.style.overflow='hidden';
   $('#play').classList.remove('space');if(cur.L&&!lv)return levels();if(cur.lab&&cur.free&&!lv)return labMenu();
   if(cur.cod){peng('hi');qs=[];const seen=new Set();for(let k=0;qs.length<N&&k<60;k++){const q=cur.one(LV);if(!seen.has(q.name)||k>40){seen.add(q.name);qs.push(q)}}return ask()}
@@ -1862,7 +1862,7 @@ const LABU=[
 LABU.forEach(u=>U.push({s:'x',m:0,lab:1,n:4,g:()=>u.list()[0],...u}));
 /* 미션 / 자유 실험 고르기 */
 function labMenu(){lock=false;qs=[];$('#play').classList.remove('space');$('#pbarfill').style.width='0';$('#pcount').textContent='';sayTxt='무엇을 해 볼까요?';
-  $('#stage').innerHTML=`<div class="q"><h2>무엇을 해 볼까요?</h2></div><div class="lvs two"><button class="lvc l2" data-l="1"><span class="lbe">${cur.ic}</span><b>미션 하기</b><span class="ld">${cur.ms}</span>${starHTML(S.best[cur.id]||0)}</button><button class="lvc l1" data-l="2"><span class="lbe">🔍</span><b>자유롭게 놀기</b><span class="ld">${cur.fs}</span><span class="ld sm2">별은 없어요. 마음껏 놀아요!</span></button></div>`;peng('hi','뭐부터 할까?');if(cur.id==='x13')SOLAR.warm();fit();speak(sayTxt)}
+  $('#stage').innerHTML=`<div class="q"><h2>무엇을 해 볼까요?</h2></div><div class="lvs two"><button class="lvc l2 ${uOver()?'off':''}" data-l="1"><span class="lbe">${cur.ic}</span><b>미션 하기</b><span class="ld">${uOver()?'오늘 공부는 다 했어요':cur.ms}</span>${starHTML(S.best[cur.id]||0)}</button><button class="lvc l1 ${mOver()?'off':''}" data-l="2"><span class="lbe">🔍</span><b>자유롭게 놀기</b><span class="ld">${mOver()?'오늘 자유 놀이는 끝났어요':cur.fs}</span><span class="ld sm2">별은 없어요. 마음껏 놀아요!</span></button></div>`;peng('hi','뭐부터 할까?');if(cur.id==='x13')SOLAR.warm();fit();speak(sayTxt)}
 function labClick(t){const c=t.classList,d=t.dataset;
   if(c.contains('lb')){start(d.id);return 1}if(c.contains('dropb')){mixDrop(+d.n);return 1}if(c.contains('envb')){icEnv(d.e);return 1}if(c.contains('rcb')){raceTap(+d.i);return 1}
   if(c.contains('wt')){wireTap(+d.i);return 1}if(c.contains('rnd')){volSet(d.v);return 1}if(c.contains('cupb')){volCup(+d.i);return 1}
@@ -1985,7 +1985,7 @@ c2:`<svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#dcf3df"/><p
 c3:`<svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#ffe3e3"/>${abk(14,44,40,'#2f7fd6',aw(20,90))}${abk(60,44,40,'#e8483f',aw(20,180))}${abk(106,44,40,'#2f7fd6',aw(20,90))}<circle cx="82" cy="54" r="27" fill="none" stroke="#3b2f38" stroke-width="6"/><path d="M101 74L118 92" stroke="#3b2f38" stroke-width="9" stroke-linecap="round"/></svg>`,
 c4:`<svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#fff0c4"/>${abk(48,58,64,'#e8483f')}${abk(48,40,64,'#ffc93c')}<g>${abk(48,22,64,'#2f7fd6')}</g></svg>`,
 c5:`<svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#e6defb"/><path d="M80 20V10" stroke="#3b2f38" stroke-width="4"/><circle cx="80" cy="9" r="5" fill="#ff5f7e" stroke="#3b2f38" stroke-width="3"/><rect x="50" y="20" width="60" height="44" rx="10" fill="#b9c4d6" stroke="#3b2f38" stroke-width="4"/><circle cx="68" cy="40" r="6" fill="#3b2f38"/><circle cx="92" cy="40" r="6" fill="#3b2f38"/><path d="M70 53H90" stroke="#3b2f38" stroke-width="4" stroke-linecap="round"/>${abk(18,72,34,'#2f7fd6')}${abk(63,72,34,'#ffc93c')}${abk(108,72,34,'#e8483f')}</svg>`};
-function codHome(){$('#codl').innerHTML=CODU.map(u=>`<button class="lb cdc${u.real?' rl':''}" data-id="${u.id}"><span class="la">${CART[u.id]}</span>${u.real?'<i class="rtag">진짜 블록</i>':''}<b>${u.t}</b><span class="ld2">${u.d}</span>${ustar(U.find(x=>x.id===u.id))}</button>`).join('')}
+function codHome(){$('#codl').innerHTML=CODU.map(u=>`<button class="lb cdc" data-id="${u.id}"><span class="la">${CART[u.id]}</span>${u.real?'<i class="rtag">진짜 블록</i>':''}<b>${u.t}</b><span class="ld2">${u.d}</span>${ustar(U.find(x=>x.id===u.id))}</button>`).join('')}
 
 /* ===== 도감 · 복습 상자 · 보상 ===== */
 const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
@@ -2011,7 +2011,7 @@ const plain=h=>h.replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<[^>]+>/g,' ').repl
 /* 끝난 뒤 화면 */
 function finish(){
   lmDone();if(cur.rv)return rvDone();
-  const pl=isPl(cur),ov=isReal(cur)?false:pl?mOver():uOver();qi=N;prog();fit(1);const r=score/N,st=r>=1?3:r>=.8?2:r>=.4?1:0,id=cur.id;
+  const ov=uOver();qi=N;prog();fit(1);const r=score/N,st=r>=1?3:r>=.8?2:r>=.4?1:0,id=cur.id;
   S.plays[id]=(S.plays[id]||0)+1;
   const prev=cur.L?lvS(id,LV):S.best[id]||0,nw=st>prev,bonus=nw&&cur.L?LV-1:0;
   if(cur.L){const b=S.bl[id]=S.bl[id]||[0,0,0];if(nw)b[LV-1]=st}if(st>(S.best[id]||0))S.best[id]=st;
@@ -2021,8 +2021,8 @@ function finish(){
   const msg=cur.art?'<em>멋진</em> 상상이에요!':st===3?'<em>완벽</em>해요!':st===2?'아주 <em>잘</em>했어요!':st===1?'좋아요, 한 번 더 해 볼까요?':'다시 도전해 봐요!';const nx=!ov&&cur.L&&st===3&&LV<3;
   const why=bonus?`${LVN[LV]} 단계 보너스 ${bonus}장이 들어 있어요`:st&&!nw?(cur.L&&lvS(id,LV)===3&&got(cur)<9?'새로운 단계를 풀면 더 많이 받아요':''):'';
   const side=mt?meetHTML(id,from,to):`<div class="grow ${to?'':'lk'}">${crit(id,to||2)}<div><b>${to?fname(id,to):'누구일까?'}</b><span>${growTx(cur)}</span></div></div>`;
-  $('#stage').innerHTML=`<div class="res2 ${mt?'big':''}">${mt?side:''}<div class="res">${starHTML(st)}<h2>${msg}</h2>${cur.art?`<div class="arts">${artLoad().slice(0,mt?2:4).map(a=>`<img src="${a}" alt="내가 그린 상상 그림">`).join('')}</div>`:`<p class="num">${N}문제 중 ${score}개 맞혔어요</p>`}${st?`<p class="gotstk">🎨 스티커 ${gain}장을 받았어요!${nu?' 새 스티커도 열렸어요!':''}${why?`<small>${why}</small>`:''}${xb?'<small>🎁 산타 썰매에 실을 선물 상자도 받았어요!</small>':''}</p>`:''}${ov?`<p class="lmend">${pl?'오늘 놀이는 여기까지! 내일 또 놀아요.':'오늘 공부 끝! 내일 또 만나요.'}</p>`:''}${mt?'':side}<div class="trb">${nx?`<button class="pillbtn" id="nextlv">${LVN[LV+1]} 단계 도전! <span class="ar">▶</span></button>`:''}${ov?'':`<button class="pillbtn ${nx?'blue':''}" id="again">한 번 더 <span class="ar">▶</span></button>`}<button class="pillbtn blue" id="back">목록으로 <span class="ar">▶</span></button>${mt?'<button class="pillbtn green" id="todex">도감 보러 가기 <span class="ar">▶</span></button>':st&&!mOver()?'<button class="pillbtn green" id="toboard">스티커 붙이러 가기 <span class="ar">▶</span></button>':''}</div></div></div>`;
-  fit(0,1.3);speak((mt?plain(meetHTML(id,from,to)):plain(msg))+(ov?pl?' 오늘 놀이는 여기까지예요.':' 오늘 공부 끝!':''))}
+  $('#stage').innerHTML=`<div class="res2 ${mt?'big':''}">${mt?side:''}<div class="res">${starHTML(st)}<h2>${msg}</h2>${cur.art?`<div class="arts">${artLoad().slice(0,mt?2:4).map(a=>`<img src="${a}" alt="내가 그린 상상 그림">`).join('')}</div>`:`<p class="num">${N}문제 중 ${score}개 맞혔어요</p>`}${st?`<p class="gotstk">🎨 스티커 ${gain}장을 받았어요!${nu?' 새 스티커도 열렸어요!':''}${why?`<small>${why}</small>`:''}${xb?'<small>🎁 산타 썰매에 실을 선물 상자도 받았어요!</small>':''}</p>`:''}${ov?`<p class="lmend">오늘 공부 끝! 내일 또 만나요.</p>`:''}${mt?'':side}<div class="trb">${nx?`<button class="pillbtn" id="nextlv">${LVN[LV+1]} 단계 도전! <span class="ar">▶</span></button>`:''}${ov?'':`<button class="pillbtn ${nx?'blue':''}" id="again">한 번 더 <span class="ar">▶</span></button>`}<button class="pillbtn blue" id="back">목록으로 <span class="ar">▶</span></button>${mt?'<button class="pillbtn green" id="todex">도감 보러 가기 <span class="ar">▶</span></button>':st&&!mOver()?'<button class="pillbtn green" id="toboard">스티커 붙이러 가기 <span class="ar">▶</span></button>':''}</div></div></div>`;
+  fit(0,1.3);speak((mt?plain(meetHTML(id,from,to)):plain(msg))+(ov?' 오늘 공부 끝!':''))}
 
 /* ----- 도감 ----- */
 const LAND=[['k','글자 숲','국어'],['m','숫자 언덕','수학'],['t','이웃 마을','통합'],['x','과학 연못','과학 놀이'],['c','블록 마을','코딩'],['z','비밀 섬','비밀 알']];
@@ -2148,43 +2148,51 @@ function xmHome(){const on=isXmas(),c=$('#xmc'),s=$('#snow');document.body.class
 /* 켜 둔 채로 날이 바뀌면 다시 그린다 */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return carolStop();xmHome();if($('#xm').classList.contains('show')&&!$('#xmb').classList.contains('going'))xmRender()});
 
-/* ===== 하루 제한: 공부는 횟수로, 놀이는 시간으로 ===== */
-S.lm=Object.assign({u:3,m:10},S.lm);/* 0이면 제한 없음 */
-const lmS=()=>{const d=today();if(!S.td||S.td.d!==d){S.td={d,n:0,t:0,xu:0,xm:0,xo:0,w:0};S.lg=Object.fromEntries(Object.entries(S.lg||{}).filter(([k])=>+k>d-14&&+k<=d))}return S.td};
-const lmLog=()=>{const t=lmS();if(t.n||t.t>=30)S.lg[t.d]=[t.n,Math.round(t.t)]};
-const isPl=u=>!!u&&(u.s==='x'||u.s==='c'),isReal=u=>u&&u.s==='c'&&CODU.some(c=>c.id===u.id&&c.real);
+/* ===== 하루 제한: 끝이 있는 활동은 횟수로, 끝이 없는 자유 놀이는 시간으로 ===== */
+/* 예전 기준(공부 3번·놀이 10분)을 그대로 쓰던 기기는 새 기준(4번·5분)으로 옮긴다. 직접 바꾼 값은 둔다 */
+if(S.lm&&!S.lm.v){if(S.lm.u===3)S.lm.u=4;if(S.lm.m===10)S.lm.m=5;S.lm.v=2;if(S.td){S.td.t=0;S.td.xm=0;S.td.xo=0;S.td.w=0}}
+S.lm=Object.assign({u:4,m:5,v:2},S.lm);/* 0이면 제한 없음 */
+const lmS=()=>{const d=today();if(!S.td||S.td.d!==d){S.td={d,n:0,t:0,xu:0,xm:0,xo:0,w:0,s:{}};S.lg=Object.fromEntries(Object.entries(S.lg||{}).filter(([k])=>+k>d-14&&+k<=d))}return S.td};
+const lmLog=()=>{const t=lmS();if(t.n||t.t>=30){S.lg=S.lg||{};S.lg[t.d]=[t.n,Math.round(t.t),t.s||{}]}};
+const isFree=()=>!!cur&&!!cur.lab&&LV===2&&qs.length>0;
 const lmU=()=>S.lm.u?S.lm.u+lmS().xu:0,lmM=()=>S.lm.m?(S.lm.m+lmS().xm)*60+lmS().xo:0;
 const uOver=()=>lmU()>0&&lmS().n>=lmU(),mOver=()=>lmM()>0&&lmS().t>=lmM(),mLeft=()=>Math.max(0,lmM()-lmS().t);
 const inP=i=>$(i).classList.contains('show');
 /* 공부 한 번 끝남 */
-function lmDone(){if(!cur.rv&&isPl(cur))return;lmS().n++;lmLog();save()}
+function lmDone(){const t=lmS(),k=cur.rv?'rv':cur.s;t.n++;t.s=t.s||{};t.s[k]=(t.s[k]||0)+1;lmLog();save()}
+/* 실험실은 미션(횟수)과 자유 놀이(시간)가 따로라서, 둘 다 끝났을 때만 메뉴를 막는다 */
+const lmStart=(u,lv)=>u.lab&&u.free?lv===2?lmGate('m'):lv?lmGate('u'):uOver()&&mOver()&&lmGate('u'):lmGate('u');
 /* 시작하기 전에 확인: 막히면 1 */
 function lmGate(k){if(k==='u'?!uOver():!mOver())return 0;
   if(!inP('#play')&&!inP('#board')){document.body.style.overflow='';if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}home()}
   lmShow(k);return 1}
-function lmShow(k){const m=$('#inf'),pl=!mOver(),st=!uOver(),h=k==='u'?'오늘 공부 <em>끝!</em>':'오늘 놀이는 <em>여기까지!</em>',
-    p=k==='u'?`${lmS().n}번이나 해냈어요. 내일 또 만나요!${pl?'<br>실험실이나 스티커판에서는 놀 수 있어요.':''}`:'재미있었지요? 이제 눈도 쉬고, 내일 또 놀아요!';
+function lmShow(k){const m=$('#inf'),h=k==='u'?'오늘 공부 <em>끝!</em>':'오늘 자유 놀이는 <em>여기까지!</em>',
+    p=k==='u'?`${lmS().n}번이나 해냈어요. 내일 또 만나요!${mOver()?'':'<br>스티커판과 자유 실험은 아직 할 수 있어요.'}`:'재미있었지요? 이제 눈도 쉬고, 내일 또 놀아요!';
   m.dataset.lm=1;m.innerHTML=`<div class="dxp" role="dialog" aria-label="오늘은 여기까지"><div class="lmp">${pengSvg()}</div><h3 class="ifh">${h}</h3><p class="ift">${p}</p><div class="trb"><button class="pillbtn" id="lmok">좋아요!</button></div></div>`;m.hidden=false;speak(plain(h)+' '+plain(p))}
-function lmOk(){const m=$('#inf');m.hidden=true;delete m.dataset.lm;if(inP('#play'))$('#quit').click();else if(inP('#board'))$('#bdclose').click()}
-/* 놀이 시간 재기: 화면이 켜져 있고 놀이를 하는 동안만 */
-const lmPlaying=()=>inP('#board')||inP('#play')&&!cur.rv&&isPl(cur)&&!isReal(cur)&&!$('#stage .res2');
-const lmBusy=()=>inP('#play')&&qs[qi]&&qi<N&&!$('#stage .lvs')&&!qs[qi].free;/* 풀던 문제가 있는지 */
+function lmOk(){const m=$('#inf');m.hidden=true;delete m.dataset.lm;if(inP('#play')&&$('#stage .lvs.two'))return;/* 실험실 메뉴: 다른 하나는 아직 할 수 있다 */if(inP('#play'))$('#quit').click();else if(inP('#board'))$('#bdclose').click()}
+/* 시간 재기: 화면이 켜져 있고 자유 놀이를 하는 동안만 */
+const lmPlaying=()=>inP('#board')||inP('#play')&&isFree();
 let lmT=performance.now(),lmTk=0,lmDirty=0;
 function lmTick(){const n=performance.now(),dt=Math.min(2,(n-lmT)/1000);lmT=n;if(document.hidden||!$('#inf').hidden||!lmPlaying())return;const t=lmS();t.t+=dt;lmDirty=1;if(++lmTk%5===0){lmLog();save();lmDirty=0}if(!lmM())return;const L=lmM()-t.t;
-  if(L<=120&&L>0&&!t.w&&lmM()>=240){t.w=1;save();lmToast('놀이 시간이 2분 남았어요')}
-  if(L<=0&&t.w<2){t.w=2;save();if(lmBusy())return lmToast('놀이 시간이 끝났어요. 하던 것만 마저 해요!')}
-  if(L<=0&&(!lmBusy()||L<-300)){save();lmShow('m')}}
+  if(L<=120&&L>0&&!t.w&&lmM()>=240){t.w=1;save();lmToast('자유 놀이가 2분 남았어요')}
+  if(L<=0){save();lmShow('m')}}
 setInterval(lmTick,1000);setInterval(()=>{if(lmDay!==today()&&$('#inf').hidden&&!['#play','#board','#dex','#xm'].some(inP))home()},30000);
 let lmTt=0;function lmToast(t){const b=$('#lmt');b.innerHTML=`<span>${pengSvg()}</span><b>${t}</b>`;b.classList.add('on');clearTimeout(lmTt);lmTt=setTimeout(()=>b.classList.remove('on'),6000);speak(t)}
 /* 첫 화면 한 줄 */
 let lmDay=0;function lmHome(){lmDay=today();const c=$('#lmc'),t=lmS(),u=lmU(),m=lmM(),a=uOver(),b=mOver();c.hidden=!u&&!m;document.body.classList.toggle('udone',a);document.body.classList.toggle('mdone',b);
-  const L=Math.ceil(mLeft()/60);c.innerHTML=(u?`<span class="lmg"><b>오늘 공부</b><span class="lmd" role="img" aria-label="${u}번 중 ${Math.min(t.n,u)}번 했어요">${Array.from({length:u},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<t.n?'on':''}"><circle cx="12" cy="12" r="10.500"/><path d="M7 12.5l3.500 3.500L17 9"/></svg>`).join('')}</span><em class="num">${a?'다 했어요!':`${u-t.n}번 남음`}</em></span>`:'')+(m?`<span class="lmg"><b>놀이 시간</b><span class="lmb" aria-hidden="true"><i style="width:${mLeft()/m*100}%"></i></span><em class="num">${b?'내일 또 놀아요':`${L}분 남음`}</em></span>`:'');lmPar()}
+  const L=Math.ceil(mLeft()/60);c.innerHTML=(u?`<span class="lmg"><b>오늘 공부</b><span class="lmd" role="img" aria-label="${u}번 중 ${Math.min(t.n,u)}번 했어요">${Array.from({length:u},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<t.n?'on':''}"><circle cx="12" cy="12" r="10.500"/><path d="M7 12.5l3.500 3.500L17 9"/></svg>`).join('')}</span><em class="num">${a?'다 했어요!':`${u-t.n}번 남음`}</em></span>`:'')+(m?`<span class="lmg"><b>자유 놀이</b><span class="lmb" aria-hidden="true"><i style="width:${mLeft()/m*100}%"></i></span><em class="num">${b?'내일 또 놀아요':`${L}분 남음`}</em></span>`:'');lmPar()}
 /* 부모님 메뉴 */
 let lmOpen=0,lmA=0,lmB=0;const DOW='일월화수목금토';
 function lmPar(){const x=$('#lmset');if(!x)return;const t=lmS();
-  if(!lmOpen){if(x.querySelector('#lmans'))return;x.innerHTML=`<b>하루 제한</b><span class="lmnow">공부 ${S.lm.u?S.lm.u+'번':'제한 없음'} · 놀이 ${S.lm.m?S.lm.m+'분':'제한 없음'}</span><span><button class="bsel" id="lmpw">바꾸기</button></span><small>공부는 국어·수학·통합 단원과 복습 상자, 놀이는 실험실·코딩·관찰 놀이·스티커판이에요. 진짜 블록으로 하는 코딩은 시간을 재지 않아요.</small>`;return}
-  const seg=(k,v)=>v.map(n=>`<button class="lmv" data-k="${k}" data-v="${n}" aria-pressed="${S.lm[k]===n}">${n?n+(k==='u'?'번':'분'):'제한 없음'}</button>`).join(''),days=Array.from({length:7},(_,i)=>t.d-6+i),lg={...S.lg,[t.d]:[t.n,t.t]};
-  x.innerHTML=`<b>하루 공부</b><span class="lmsg" role="group" aria-label="하루 공부 횟수">${seg('u',[1,2,3,4,5,0])}</span><b class="lmbr">하루 놀이</b><span class="lmsg" role="group" aria-label="하루 놀이 시간">${seg('m',[5,10,15,20,0])}</span><b class="lmbr">오늘만 더</b><span class="lmsg"><button class="lmv" data-k="xu">공부 1번 더</button><button class="lmv" data-k="xm">놀이 5분 더</button></span><small id="lmst" role="status">${t.xu||t.xm?`오늘은 ${[t.xu?`공부 ${t.xu}번`:'',t.xm?`놀이 ${t.xm}분`:''].filter(Boolean).join(', ')} 더 할 수 있게 했어요.`:'바꾸면 바로 적용돼요. 하던 것은 끝까지 하고 멈춰요.'}</small><b class="lmbr">최근 7일</b><span class="lmwk">${days.map(d=>{const g=lg[d]||[0,0];return`<span><i>${DOW[(d+4)%7]}</i><em class="num">${g[0]}번</em><em class="num">${Math.round(g[1]/60)}분</em></span>`}).join('')}</span>`}
+  if(!lmOpen){if(x.querySelector('#lmans'))return;x.innerHTML=`<b>하루 제한</b><span class="lmnow">공부 ${S.lm.u?S.lm.u+'번':'제한 없음'} · 자유 놀이 ${S.lm.m?S.lm.m+'분':'제한 없음'}</span><span><button class="bsel" id="lmpw">바꾸기</button></span><small>국어·수학·통합·과학·실험실·코딩·복습 상자는 무엇이든 끝까지 하면 1번이에요. 자유 놀이는 스티커판, 자유 실험, 태양계 구경이에요.</small>`;return}
+  const seg=(k,v)=>v.map(n=>`<button class="lmv" data-k="${k}" data-v="${n}" aria-pressed="${S.lm[k]===n}">${n?n+(k==='u'?'번':'분'):'제한 없음'}</button>`).join('');
+  x.innerHTML=`<b>하루 공부</b><span class="lmsg" role="group" aria-label="하루 공부 횟수">${seg('u',[1,2,3,4,5,0])}</span><b class="lmbr">자유 놀이</b><span class="lmsg" role="group" aria-label="하루 자유 놀이 시간">${seg('m',[5,10,15,20,0])}</span><b class="lmbr">오늘만 더</b><span class="lmsg"><button class="lmv" data-k="xu">공부 1번 더</button><button class="lmv" data-k="xm">자유 놀이 5분 더</button></span><small id="lmst" role="status">${t.xu||t.xm?`오늘은 ${[t.xu?`공부 ${t.xu}번`:'',t.xm?`자유 놀이 ${t.xm}분`:''].filter(Boolean).join(', ')} 더 할 수 있게 했어요.`:'바꾸면 바로 적용돼요. 풀던 단원은 끝까지 할 수 있어요.'}</small>${lmWeek()}`}
+/* 최근 7일: 과목별 횟수와 자유 놀이 시간 */
+const LMS=[['k','국어'],['m','수학'],['t','통합'],['x','과학'],['c','코딩'],['rv','복습']];
+function lmWeek(){const t=lmS(),lg={...S.lg,[t.d]:[t.n,t.t,t.s||{}]},days=Array.from({length:7},(_,i)=>{const d=t.d-6+i,g=lg[d]||[0,0,{}];return{d,n:g[0],m:g[1],s:g[2]||{}}}),sum=(d,f)=>d.reduce((a,x)=>a+f(x),0),
+    old=days.some(x=>LMS.reduce((a,[k])=>a+(x.s[k]||0),0)<x.n),row=(n,f,c)=>`<tr class="${c||''}"><th scope="row">${n}</th>${days.map(x=>{const v=f(x);return`<td>${v||'<span class="z">·</span>'}</td>`}).join('')}<td class="sm">${sum(days,f)}</td></tr>`,
+    tot=sum(days,x=>x.n),no=old||tot<8?[]:LMS.slice(0,2).filter(([k])=>!sum(days,x=>x.s[k]||0)).map(x=>x[1]);
+  return`<b class="lmbr">최근 7일</b><span class="lmtw"><table class="lmtb num"><thead><tr><td></td>${days.map(x=>`<th scope="col">${x.d===t.d?'오늘':DOW[(x.d+4)%7]}</th>`).join('')}<th scope="col">합계</th></tr></thead><tbody>${LMS.map(([k,n])=>row(n,x=>x.s[k]||0)).join('')}${row('공부(번)',x=>x.n,'tt')}${row('자유(분)',x=>Math.round(x.m/60),'tt')}</tbody></table></span>${no.length?`<small>최근 7일 동안 ${no.join('와 ')} 단원을 하지 않았어요. 다음에 한 번 권해 보세요.</small>`:''}${old?'<small>과목 칸이 비어 있는 날은 과목별로 나누어 적기 전의 기록이에요.</small>':''}`}
 function lmClick(t){const x=$('#lmset');
   if(t.id==='lmok'){lmOk();return 1}
   if(t.id==='lmpw'){lmA=6+Math.floor(Math.random()*4);lmB=6+Math.floor(Math.random()*4);x.innerHTML=`<b>부모님 확인</b><label for="lmans" class="num">${lmA} × ${lmB} =</label><span class="nmf"><input id="lmans" inputmode="numeric" maxlength="3" autocomplete="off"><button id="lmgo">확인</button><button id="lmno">닫기</button></span><small id="lmer" role="status">아이가 직접 바꾸지 못하게 하는 문제예요.</small>`;$('#lmans').focus();return 1}
