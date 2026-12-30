@@ -1167,7 +1167,11 @@ return {CR,SECR:SPC,MAS,crit,fname,eggSvg}})();
 let koVoice=null;
 function loadV(){try{koVoice=speechSynthesis.getVoices().find(v=>/ko/i.test(v.lang))||null}catch(e){}}
 try{loadV();speechSynthesis.onvoiceschanged=loadV}catch(e){}
-function speak(t,force){t=masT(t);if(!t||(!S.voice&&!force))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';if(koVoice)u.voice=koVoice;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+/* 말하기: 지금 하는 말이 끝났는지 기억해 두고, 다음 문제는 응원이 끝난 뒤에 넘어간다 */
+let TSAY=null,PRE='',pengN=0,pengAt=-1e4;
+function speak(t,force){if(PRE){t=PRE+' '+t;PRE=''}t=masT(t);if(!t||(!S.voice&&!force))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),n=performance.now(),me={u,t:n,on:0,end:0,max:3000+t.length*330,n:n-pengAt<150?pengN:0};u.lang='ko-KR';if(koVoice)u.voice=koVoice;u.rate=.9;u.onstart=()=>{me.on=1};u.onend=u.onerror=()=>{me.end=1};TSAY=me;speechSynthesis.speak(u)}catch(e){TSAY=null}}
+/* 소리가 안 나는 기기에서 멈추지 않게: 시작을 못 했거나 너무 오래 걸리면 끝난 것으로 본다 */
+function spkBusy(){const s=TSAY;if(!s||s.end)return false;const d=performance.now()-s.t;if(d>s.max)return false;if(!s.on&&d>1800)try{if(!speechSynthesis.speaking&&!speechSynthesis.pending)return false}catch(e){return false}return true}
 
 /* 홈 */
 const STAR='<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/>';
@@ -1221,7 +1225,7 @@ function ask(){prog();lock=false;const q=qs[qi];SNAP=JSON.stringify(q);if(cur.rv
 const body=q=>(q.card?`<div class="story">${q.card}</div>`:'')+(q.v?`<div class="vis">${q.v}</div>`:'');
 const GOOD=['정답이에요!','최고예요!','잘했어요!','맞았어요!'];
 function fb(ok,t){const f=$('#fb');f.className='fb '+(ok?'good':'retry');f.querySelector('i').textContent=ok?'O':'!';f.querySelector('span').textContent=t}
-function result(ok,t,ms){if(ok)score++;mark(ok);fb(ok,ok?pick(GOOD):t);speak(peng(ok?'ok':'no'));later(()=>{qi++;qi<N?ask():finish()},ms||(ok?1000+talkT():2400))}
+function result(ok,t,ms){if(ok)score++;mark(ok);fb(ok,ok?pick(GOOD):t);{const c=PRE=peng(ok?'ok':'no');setTimeout(()=>{if(PRE===c){PRE='';speak(c)}},0)}later(()=>{qi++;qi<N?ask():finish()},ms||(ok?1000+talkT():2400))}
 const qhead=q=>`<div class="q"><h2>${q.p}</h2><button class="say" id="sayb" aria-label="읽어 주기">${ICON}</button></div>`;
 const FB='<div class="fb" id="fb"><i></i><span></span></div>';
 /* 순서 맞추기 */
@@ -1254,7 +1258,7 @@ function choose(i){if(lock)return;lock=true;const q=qs[qi],bs=document.querySele
   const c=peng(i===q.a?'ok':'no');if(i===q.a){score++;bs[i].classList.add('right');fb(1,q.tip?`${pick(GOOD)} ${q.tip}`:pick(GOOD));speak(q.tip?`${c} ${q.tip}`:c)}
   else{bs[i].classList.add('wrong');bs[q.a].classList.add('right');fb(0,q.tip?`아쉬워요. ${q.tip}`:'아쉬워요, 정답은 초록색이에요.');speak(q.tip?`${c} ${q.tip}`:c)}
   later(()=>{qi++;qi<N?ask():finish()},q.tip?(i===q.a?2200+talkT():3000+talkT()):(i===q.a?900+talkT():2200))}
-function close(){clearTimeout(laterT);$('#play').classList.remove('space');$('#play').classList.remove('show');document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}home()}
+function close(){clearTimeout(laterT);PRE='';$('#play').classList.remove('space');$('#play').classList.remove('show');document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}home()}
 
 /* 따라 쓰기 */
 let cv,cx,drawing=false;
@@ -1306,7 +1310,7 @@ let lastC='';
 function cheer(m){const L=[...(CHEER[m]||CHEER.hi),...(m==='ok'&&isXmas()?['메리 크리스마스!','호호호, 잘했어!']:[])].filter(x=>x!==lastC),t=pick(L);lastC=t;return S.name&&Math.random()<.8?named(t):t}
 const talkT=()=>S.voice&&S.name?800:0;
 let pengT=0;
-function peng(mood,text){const p=$('#peng');if(!p)return;p.className='peng '+mood;void p.offsetWidth;p.classList.add('go');const c=text||cheer(mood);$('#bub').textContent=c;clearTimeout(pengT);pengT=setTimeout(()=>p.classList.remove('go'),2000);return c}
+function peng(mood,text){const p=$('#peng');if(!p)return;p.className='peng '+mood;void p.offsetWidth;p.classList.add('go');const c=text||cheer(mood);$('#bub').textContent=c;pengAt=performance.now();const id=++pengN,h=()=>{if(TSAY&&TSAY.n===id&&spkBusy())pengT=setTimeout(h,150);else p.classList.remove('go')};clearTimeout(pengT);pengT=setTimeout(h,2000);return c}
 
 /* ===== 공통 ===== */
 const inside=(e,el)=>{if(!el)return false;const r=el.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom};
@@ -1479,7 +1483,7 @@ function plWater(){if(lock||PL.st>=4)return;if(PL.w){peng('hi','물은 충분해
 function plSun(){if(lock||PL.st>=4)return;if(PL.s){peng('hi','햇빛은 받았어! 물을 줘 볼까?');speak('햇빛은 받았어요. 물을 줘 볼까요?');return}PL.s=1;$('#sky').classList.add('shine');setTimeout(()=>$('#sky').classList.remove('shine'),900);plNext()}
 function plNext(){plUI();if(!(PL.w&&PL.s))return;lock=true;$('#sky').classList.add('night');$('#step').textContent='쿨쿨… 하루가 지나요';
   setTimeout(()=>{$('#sky').classList.remove('night');PL.st++;PL.w=PL.s=0;lock=false;plUI();peng('ok',`${PST()[PL.st]}${jo(PST()[PL.st],'이','가')} 됐어!`);
-    if(PL.st>=4){lock=true;speak(`${PL.q.plant[0]} 꽃이 피었어요! 식물은 물과 햇빛을 먹고 자라요.`);result(true,'',3000);fb(1,`${PL.q.plant[0]} 꽃이 피었어요! 식물은 물과 햇빛으로 자라요.`)}},1300)}
+    if(PL.st>=4){lock=true;result(true,'',3000);speak(`${PL.q.plant[0]} 꽃이 피었어요! 식물은 물과 햇빛을 먹고 자라요.`);fb(1,`${PL.q.plant[0]} 꽃이 피었어요! 식물은 물과 햇빛으로 자라요.`)}},1300)}
 
 /* ===== 받아쓰기 ===== */
 function dictQ(q){
@@ -1515,7 +1519,7 @@ function drawReset(){const r=cv.getBoundingClientRect(),W=r.width,Hh=r.height,m=
   else if(k==='door'){cx.rect(x-m*.15,y-m*.25,m*.3,m*.55);cx.moveTo(x+m*.1,y+m*.04);cx.arc(x+m*.09,y+m*.04,5,0,7)}
   else if(k==='giant'){cx.moveTo(W*.06,Hh*.9);cx.lineTo(W*.94,Hh*.9);cx.moveTo(x-20,Hh*.9);cx.lineTo(x-20,Hh*.9-34);cx.lineTo(x,Hh*.9-52);cx.lineTo(x+20,Hh*.9-34);cx.lineTo(x+20,Hh*.9)}
   cx.stroke()}
-function drawDone(){if(lock)return;if(!DW.used){peng('hi','조금만 더 그려 볼까?');fb(0,'먼저 마음껏 그려 봐요!');return}lock=true;try{const t=document.createElement('canvas');t.width=480;t.height=Math.round(480*cv.height/cv.width);t.getContext('2d').drawImage(cv,0,0,t.width,t.height);artSave(t.toDataURL('image/jpeg',.8))}catch(e){}score++;fb(1,pick(['와, 멋진 생각이에요!','정말 재미있는 그림이에요!','상상력이 대단해요!']));peng('ok');speak('멋진 그림이에요!');later(()=>{qi++;qi<N?ask():finish()},1500)}
+function drawDone(){if(lock)return;if(!DW.used){peng('hi','조금만 더 그려 볼까?');fb(0,'먼저 마음껏 그려 봐요!');return}lock=true;try{const t=document.createElement('canvas');t.width=480;t.height=Math.round(480*cv.height/cv.width);t.getContext('2d').drawImage(cv,0,0,t.width,t.height);artSave(t.toDataURL('image/jpeg',.8))}catch(e){}score++;fb(1,pick(['와, 멋진 생각이에요!','정말 재미있는 그림이에요!','상상력이 대단해요!']));speak(`${peng('ok')} 멋진 그림이에요!`);later(()=>{qi++;qi<N?ask():finish()},1500)}
 
 /* ===== 스티커판 ===== */
 const STK=['⭐','🌈','🌸','🍓','🐰','🐱','🦋','🍭','🎈','🐶','🌻','🍉','🦄','🐼','🍩','🚀','🐠','🌙','🍒','🐥','🎀','🧁','🐬','🌷','🍦','🐨','🎂','🦕','🌳','🍋','🐞','🎨','🐧','🍪','👑','🦊','🪐','🍄','🐝','🎵','🌟','🍕','🐢','🏰','🌺','🐳','💎','🧸'];
@@ -1951,7 +1955,7 @@ async function cGo(){if(lock||!CD||CD.run)return;const M=CD,q=M.q,cs=flat(M.z);i
     if(o.c==='l')M.rot-=90;if(o.c==='r')M.rot+=90;if(!q.rel)M.rot=n.mv*90;s=n;pgAt(s,M.rot);await wt(430);if(!live())return;const f=(q.fish||[]).findIndex(a=>a[0]===s.x&&a[1]===s.y);if(f>=0&&!got.has(f)){got.add(f);const e=$(`.fsh[data-f="${f}"]`);e&&e.classList.add('eat');cMsg('물고기를 잡았어요!');await wt(200)}
     if(s.x===q.g[0]&&s.y===q.g[1]&&got.size===(q.fish||[]).length){end='ok';break}}
   if(!live())return;document.querySelectorAll('.cbk.on').forEach(b=>b.classList.remove('on'));M.run=0;const g=$('#cdgo');if(g)g.disabled=false;
-  if(end==='ok'){lock=true;$('#pgn').classList.add('yay');cMsg('');result(true,'',2900);if(M.tries>=(q.lim||4))score--;fb(1,q.tip);speak(`${peng('ok')} ${q.tip}`);return}
+  if(end==='ok'){lock=true;$('#pgn').classList.add('yay');cMsg('');result(true,'',2900);if(M.tries>=(q.lim||4))score--;fb(1,q.tip);speak(q.tip);return}
   M.tries++;const home=s.x===q.g[0]&&s.y===q.g[1],t=end==='bump'?'쿵! 주황 테두리 블록에서 부딪혔어요.':home?'집에 왔지만 물고기를 못 잡았어요.':'집까지 못 갔어요. 블록이 더 필요할까요?';if(bad)bad.classList.add('bad');peng('no');fb(0,t);speak(t);if(M.tries>=2)$('#cdhint').hidden=false;await wt(1500);if(live()&&!M.run)cReset()}
 function cClear(){if(lock||!CD||CD.run)return;CD.z=CD.q.z.map(z=>({...z,it:[...(z.it||[])]}));CD.sel=null;CD.act=0;cRender();cReset();$('#fb').className='fb'}
 function cHint(){if(!CD)return;const q=CD.q;let s={x:q.s[0],y:q.s[1],d:q.s[2]},k=0;document.querySelectorAll('.cel .fp').forEach(e=>e.remove());for(const c of q.ans){const n=cMove(s,c);s=n;if(n.mv===undefined)continue;k++;const e=$(`.cel[data-x="${s.x}"][data-y="${s.y}"]`);if(e){const f=document.createElement('em');f.className='fp';f.textContent=k;e.appendChild(f)}}cMsg('숫자를 차례대로 따라가 봐요.')}
@@ -2070,7 +2074,7 @@ function dxClose(){const m=$('#dxm');m.hidden=true;m.innerHTML=''}
 
 /* ----- 복습 상자 ----- */
 let RV=[],SNAP='',laterT=0;
-const later=(f,ms)=>{clearTimeout(laterT);laterT=setTimeout(f,ms)};
+const later=(f,ms)=>{clearTimeout(laterT);let w=0;const go=()=>{if(spkBusy()){w=1;laterT=setTimeout(go,100)}else if(w){w=0;laterT=setTimeout(go,350)}else f()};laterT=setTimeout(go,ms)};
 const dueL=()=>S.rv.filter(r=>r.d<=today());
 const mixU=()=>U.filter(u=>u.g&&!u.art&&'kmt'.includes(u.s)&&(u.L?[1,2,3].some(l=>lvS(u.id,l)>=2):(S.best[u.id]||0)>=2));
 const mixOk=()=>S.mx!==today()&&mixU().length>0;
